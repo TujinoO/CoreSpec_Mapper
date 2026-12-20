@@ -91,6 +91,13 @@ def build_parser() -> argparse.ArgumentParser:
     v5_validate.add_argument("--config", required=True)
     v5_validate.add_argument("--output", required=True)
 
+    stripe = subparsers.add_parser("stripe-refine", help="Apply configured single-pass stripe cleanup or replay accepted spectral candidates")
+    stripe.add_argument("--config", required=True)
+    stripe.add_argument("--output", required=True, help="New output directory; existing directories are never overwritten")
+    detector = subparsers.add_parser("stripe-calibrate", help="Estimate bounded shared detector correction from once-SG-smoothed scenes")
+    detector.add_argument("--config", required=True)
+    detector.add_argument("--output", required=True)
+
     subparsers.add_parser("desktop", help="Launch the CoreSpec Mapper V5 desktop application")
     subparsers.add_parser("desktop-v4", help="Launch the legacy CoreSpec Mapper V4 desktop application")
     return parser
@@ -186,6 +193,12 @@ def main(argv: list[str] | None = None) -> int:
             for failure in report["failures"]:
                 print(f"FAILED: {failure}")
             return 2
+    elif args.command in {"stripe-refine", "stripe-calibrate"}:
+        from .stripe_workflow import run_detector_calibration, run_stripe_refinement
+
+        service = run_stripe_refinement if args.command == "stripe-refine" else run_detector_calibration
+        service(args.config, args.output)
+        print(Path(args.output).resolve())
     elif args.command == "desktop":
         from .desktop_v5 import launch_desktop_v5
 

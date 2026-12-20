@@ -20,6 +20,10 @@ desktop = [
 ]
 test = [
   "pytest>=7",
+  "scipy>=1.10",
+]
+stripe = [
+  "scipy>=1.10",
 ]
 
 [project.scripts]

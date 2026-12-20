@@ -7,11 +7,33 @@ CoreSpec Mapper 提供 SWIR 矿物候选识别、材料掩膜、标准谱优选�
 > 科学边界：工程质量等级、自动化测试或历史弱标签回归均不等同于矿物学准确率。没有独立 XRD、拉曼、薄片或点光谱真值时，输出应表述为矿物光谱证据或经验异常候选。
 
 > 当前稳定版本：**V5.3.0 Stable**（2026-07-21）
-> Windows 10/11 x64 · 当前用户安装 · CPU 独立运行 · 当前源码 155 项测试通过、3 项条件性跳过（2026-09-02）
+> Windows 10/11 x64 · 当前用户安装 · CPU 独立运行 · 稳定版测试记录：155 项通过、3 项条件性跳过（2026-09-02）
+
+## 6.1 离线工作站（独立预览版）
+
+6.1.0-preview.1 将单柱整理与矿物填图分成两条工作流程，沿用 `.csm6` 工程和 6.0.0-preview.4 的计算缓存标识。此处发布的是**工作站源码**，不是新的稳定版安装包。已有便携版的用户解压后双击 `CoreSpecMapper.exe`，可从启动页进入教学示例。
+
+[离线使用指南](src/corespec_mapper/studio/guide.md) · [前端设计约定](docs/CoreSpec_Mapper_前端重构与交互设计规范_6.1.md) · [打包依赖](packaging/studio-requirements.txt)
+
+在独立 Python 3.12 环境中，从源码根目录运行：
+
+```powershell
+python -m pip install -r packaging/studio-requirements.txt
+python -m pip install -e .
+python -m corespec_mapper.studio.app
+```
+
+使用 RGB 岩面模型或制作独立包前，先用 Git LFS 取回已有 V2 权重。在具备 PyTorch 和 ONNX 的转换环境中创建 `tools/` 目录，设置 `$env:PYTHONPATH = "src"` 后执行 `python packaging/convert_studio_model.py`，生成 `tools/studio-model.onnx`。打包入口见 [build_studio.ps1](packaging/build_studio.ps1)。内部实测记录和图册保留在项目工作区，不随源码发布。
 
 ## 数据与成果存储
 
 源码仓库不作为原始高光谱数据、中间栅格、实验迭代、运行成果、渲染 QA、构建树或本地打包环境的长期存储位置。新运行应使用仓库外的专用数据目录，例如 `D:\CoreSpec_Mapper_Data\runs`；分类、保留边界、清理审计与恢复方法见 [数据与成果外置存储规范](docs/CoreSpec_Mapper_数据与成果外置存储规范_2026-09-02.md)。
+
+## 已认可的纵向条带优化方法
+
+2026-11-05 石油岩心八组的去条带方法已固化到源码：共有探测器光谱校正、掩膜内横向光谱去噪、原谱吸收复核接口、同资格候选竞争，以及单次纵向分支和连通域筛选。提供 `corespec stripe-refine`、`corespec stripe-calibrate` 两个入口，以及 V4/V5 的可选增强末端后处理开关。
+
+从[探测器标定模板](configs/stripe_detector_calibration.example.json)和[条带优化模板](configs/stripe_refinement.example.json)开始。请换成当前仪器、输入路径和类别编号，使用新输出目录。现场阈值、校正模型与验收材料只保留在原项目中，不能直接套用到其他影像。
 
 ## 版本与下载
 
@@ -304,6 +326,8 @@ src/corespec_mapper/
   spectral_db.py                 私有 SQLite 数据库
   v5_library.py                  传感器适配标准谱优选
   v5_calibration.py              自适应阈值
+  stripe_refinement.py           光谱及单次空间去条带复用模块
+  stripe_workflow.py             去条带/共有列校正 CLI 服务与核查
   resources/                     Catalog、数据库、图标
 tests/                           单元、CLI、桌面、数据库和服务测试
 validation_runs/                 四组 V5 实测验收成果

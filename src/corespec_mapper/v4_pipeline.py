@@ -519,6 +519,22 @@ def _apply_post_nesting_repeated_column_filter(
         }
         for policy in POLICY_ORDER
     }
+    directional = settings.get("directional_refinement", {})
+    if not isinstance(directional, Mapping):
+        raise ValueError("directional_refinement must be a configuration object")
+    if directional.get("enabled", False):
+        from .stripe_refinement import clean_nested_profiles
+
+        extra_removed, extra_records = clean_nested_profiles(
+            final_profiles,
+            valid,
+            settings["directional_class_minerals"],
+            overrides=directional.get("spatial"),
+            per_mineral=directional.get("per_mineral"),
+        )
+        for policy in POLICY_ORDER:
+            applied_total[policy] |= extra_removed[policy]
+            records[policy]["directional_refinement"] = extra_records[policy]
     return applied_total, records
 
 
@@ -1830,7 +1846,11 @@ def run_v4(
             terminal_stripes, terminal_stripe_records = _apply_post_nesting_repeated_column_filter(
                 final_profiles,
                 output_mask,
-                group.definition.spatial_cleanup,
+                {
+                    **group.definition.spatial_cleanup,
+                    "directional_refinement": v4.get("artifact_control", {}).get("directional_refinement", {}),
+                    "directional_class_minerals": {code: mineral for mineral, code in class_lookup.items()},
+                },
             )
             for policy in POLICY_ORDER:
                 stripe_profiles[policy] |= terminal_stripes[policy]

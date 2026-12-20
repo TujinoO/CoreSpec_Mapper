@@ -1,0 +1,9 @@
+PySide6-Essentials==6.9.2
+numpy==1.26.4
+scipy==1.13.1
+Pillow==11.3.0
+openpyxl==3.1.5
+python-docx==1.2.0
+onnxruntime==1.22.1
+pyinstaller==6.16.0
+pytest==8.4.2

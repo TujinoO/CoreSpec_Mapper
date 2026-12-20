@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "sensor_id": "REPLACE_WITH_CURRENT_SENSOR_AND_DETECTOR_LAYOUT",
+  "input_is_smoothed": true,
+  "scenes": [
+    {"image": "D:/CoreSpec_Mapper_Data/scene01/SWIR_SG.dat", "foreground_mask": "D:/CoreSpec_Mapper_Data/scene01/mask.dat"},
+    {"image": "D:/CoreSpec_Mapper_Data/scene02/SWIR_SG.dat", "foreground_mask": "D:/CoreSpec_Mapper_Data/scene02/mask.dat"},
+    {"image": "D:/CoreSpec_Mapper_Data/scene03/SWIR_SG.dat", "foreground_mask": "D:/CoreSpec_Mapper_Data/scene03/mask.dat"},
+    {"image": "D:/CoreSpec_Mapper_Data/scene04/SWIR_SG.dat", "foreground_mask": "D:/CoreSpec_Mapper_Data/scene04/mask.dat"}
+  ],
+  "estimation": {"sample_blocks": 24, "block_rows": 32, "interior_distance": 5, "minimum_blocks": 5, "sign_agreement": 0.75},
+  "shared": {"minimum_scenes": 4, "sign_agreement": 0.75, "strength": 0.75, "maximum_log_gain": 0.045}
+}

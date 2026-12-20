@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "mode": "classification",
+  "inputs": {
+    "classification": "D:/CoreSpec_Mapper_Data/current/mineral_classes.dat",
+    "foreground_mask": "D:/CoreSpec_Mapper_Data/current/foreground_mask.dat",
+    "source_swir": "D:/CoreSpec_Mapper_Data/current/SWIR.dat"
+  },
+  "background_code": 0,
+  "unclassified_code": 9,
+  "class_minerals": {
+    "1": "calcite",
+    "2": "dolomite",
+    "3": "illite",
+    "4": "montmorillonite",
+    "5": "kaolinite",
+    "6": "marl",
+    "7": "gypsum",
+    "8": "anhydrite"
+  },
+  "spatial": {},
+  "per_mineral": {}
+}

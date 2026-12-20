@@ -41,3 +41,15 @@ Thumbs.db
 ~$*.docx
 .idea/
 .vscode/
+
+# Field campaigns and internal packaging products
+/release/
+/configs/recipes/petroleum_stripe_20261105/
+/scripts/nc1_46_*.py
+/scripts/verify_nc1_46_*.py
+/scripts/resume_reviewed_13_*.py
+/scripts/validate_petroleum_stripe_reuse.py
+/mapping_resume_blocked_*.md
+/repair_13_pause_*.md
+/user_review_13_*.json
+/docs/*实机界面与交互模板.html

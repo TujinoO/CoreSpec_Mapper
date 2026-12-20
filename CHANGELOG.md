@@ -1,5 +1,26 @@
 # Changelog
 
+## 6.1.0-preview.1 source update — 2026-12-21
+
+- Added the offline workbench, separate core-column and mineral mapping flows, project and view persistence, registration, review and export tools.
+- Added build scripts, a model conversion helper and desktop regression tests. Preview code does not replace the 5.3.0 stable distribution.
+- Local source test run: 193 passed, 3 skipped. No field scenes, installers or calibration payloads are included in this update.
+
+## Unreleased - 2026-11-06
+
+### Added
+
+- Extracted the user-reviewed EQ2/NC1 20261105 stripe workflow into reusable spectral preprocessing, own-spectrum evidence, common candidate competition, single-pass branch removal, connected-component screening, and marl coexistence functions.
+- Added configurable `stripe-refine` and `stripe-calibrate` commands with new-directory output, original-grid metadata, removal reasons, input hashes, and ENVI reload verification.
+- Added an opt-in `directional_refinement` terminal cleanup to the adaptive V4/V5 path, with semantic mineral presets and removal cascades preserving nested profiles.
+- Kept site-specific thresholds, detector calibration and replay records separate from the public configuration examples.
+
+### Validation
+
+- Reviewed eight-group replay: final labels, pre-cleanup labels and removal reasons match every pixel; common detector model matches every value, and sampled spectral-filter outputs match the original function. These checks establish implementation equivalence, not mineralogical accuracy.
+- Source regression suite: 167 passed, 3 conditionally skipped. The streamed within-scene detector estimate also matches the original EQ2_01 estimate for every saved array.
+- Added regression tests for stripe removal and patch retention, raw-spectrum guards, mask boundaries, class eligibility, profile nesting, large scan dimensions, detector calibration, non-overwrite behavior, and ENVI export.
+
 ## v5.3.0 - 2026-07-21
 
 ### Added
